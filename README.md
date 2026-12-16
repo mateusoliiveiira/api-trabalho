@@ -22,12 +22,26 @@ Instale PHP, Composer e o driver PHP do banco que pretende usar. Na raiz do repo
 ~~~bash
 git clone https://github.com/mateusoliiveiira/api-trabalho.git
 cd api-trabalho
+# Em uma cópia nova, prepare um ambiente de desenvolvimento local.
+if [ ! -e .env ]; then
+  cat > .env <<'ENV'
+APP_NAME=Esportes
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=sqlite
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+ENV
+fi
+touch database/database.sqlite
 composer install
-cp .env.example .env
 php artisan key:generate
 ~~~
 
-Ajuste a conexão no arquivo `.env` para um banco local vazio. Se optar pelo SQLite, crie o arquivo de banco indicado na configuração. Em seguida, aplique as migrações e confira as rotas antes de iniciar o servidor.
+O exemplo usa SQLite e requer a extensão PDO SQLite. Se preferir outro banco local, ajuste a conexão no arquivo `.env` antes de migrar. Em seguida, aplique as migrações e confira as rotas antes de iniciar o servidor.
 
 ~~~bash
 php artisan migrate
